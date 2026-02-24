@@ -60,11 +60,19 @@ export default function ContactPage() {
                     <h3 className="font-display text-sm font-semibold text-white mb-4 flex items-center gap-2">
                         <MapPin className="w-4 h-4 text-orange-400" /> Office Location
                     </h3>
-                    <p className="text-zinc-400 text-sm leading-relaxed mb-4">
-                        MTR Construction & Inputs <br />
-                        Guwahati, Assam, India
-                    </p>
-                    <Button variant="outline" onClick={() => window.open('https://maps.google.com/?q=Guwahati,Assam,India', '_blank')} className="w-full bg-white/5 border-white/10 text-white h-10 rounded-xl text-xs active:scale-[0.98] transition-all transform-gpu select-none [-webkit-tap-highlight-color:transparent]">
+                    <div className="text-zinc-400 text-sm leading-relaxed mb-4 space-y-3">
+                        <div>
+                            <span className="font-semibold text-zinc-300">Headquarters</span><br />
+                            H.No. 46, Dwarka Nagar, Downtown<br />
+                            Guwahati - 06, Assam
+                        </div>
+                        <div>
+                            <span className="font-semibold text-zinc-300">Barak Valley Office</span><br />
+                            Sarapur, Near Gas Agency<br />
+                            Bhanga Bazar, Sribhumi
+                        </div>
+                    </div>
+                    <Button variant="outline" onClick={() => window.open('https://maps.app.goo.gl/VSXB666hjkiA3izT7', '_blank')} className="w-full bg-white/5 border-white/10 text-white h-10 rounded-xl text-xs active:scale-[0.98] transition-all transform-gpu select-none [-webkit-tap-highlight-color:transparent]">
                         Get Directions <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
                     </Button>
                 </div>
