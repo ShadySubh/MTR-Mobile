@@ -2,11 +2,20 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { Home, Grid, MessageSquare, HelpCircle, Phone, ArrowLeft } from "lucide-react";
+import React, { useEffect, useRef } from "react";
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
+    const scrollRef = useRef<HTMLDivElement>(null);
+
+    // Scroll back to top on route change to simulate native page rendering
+    useEffect(() => {
+        if (scrollRef.current) {
+            scrollRef.current.scrollTo({ top: 0, behavior: "smooth" });
+        }
+    }, [pathname]);
 
     // If we are in the privacy policy, we can still render the layout but maybe just allow going back?
     const isHome = pathname === "/";
@@ -34,19 +43,37 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 </header>
 
                 {/* Scrollable Area */}
-                <div id="scroll-container" className="flex-1 overflow-y-auto overflow-x-hidden pt-16 pb-28 relative scroll-smooth overscroll-y-none touch-pan-y [-webkit-tap-highlight-color:transparent] [&::-webkit-scrollbar]:hidden" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-                    {/* Decorative Top Glow */}
-                    <div className="absolute top-[-50px] left-1/2 -translate-x-1/2 w-[250px] h-[250px] bg-blue-500/20 blur-[80px] rounded-full pointer-events-none mix-blend-screen transform-gpu hidden sm:block"></div>
-                    {children}
+                <div
+                    id="scroll-container"
+                    ref={scrollRef}
+                    className="flex-1 overflow-y-auto overflow-x-hidden relative scroll-smooth overscroll-y-none touch-pan-y [-webkit-tap-highlight-color:transparent] [&::-webkit-scrollbar]:hidden"
+                    style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+                >
+                    <AnimatePresence mode="wait">
+                        <motion.div
+                            key={pathname}
+                            initial={{ opacity: 0, y: 15, scale: 0.99 }}
+                            animate={{ opacity: 1, y: 0, scale: 1 }}
+                            exit={{ opacity: 0, y: -5, scale: 0.99 }}
+                            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                            className="w-full min-h-max pt-16 pb-28 flex flex-col transform-gpu will-change-transform"
+                        >
+                            {/* Decorative Top Glow */}
+                            <div className="absolute top-[-50px] left-1/2 -translate-x-1/2 w-[250px] h-[250px] bg-blue-500/20 blur-[80px] rounded-full pointer-events-none mix-blend-screen transform-gpu hidden sm:block"></div>
 
-                    {/* Global App Footer */}
-                    <footer className="text-center px-5 pt-8 pb-6 border-t border-white/5 mt-auto">
-                        <h2 className="font-display font-bold text-xl text-white mb-4">MTR</h2>
-                        <p className="text-zinc-500 text-xs mb-6">
-                            <span className="font-display font-medium text-white mb-1 block">MTR Construction & Inputs</span>
-                            © 2026 All Rights Reserved.
-                        </p>
-                    </footer>
+                            {/* Page Content */}
+                            {children}
+
+                            {/* Global App Footer */}
+                            <footer className="text-center px-5 pt-8 pb-6 border-t border-white/5 mt-auto">
+                                <h2 className="font-display font-bold text-xl text-white mb-4">MTR</h2>
+                                <p className="text-zinc-500 text-xs mb-6">
+                                    <span className="font-display font-medium text-white mb-1 block">MTR Construction & Inputs</span>
+                                    © 2026 All Rights Reserved.
+                                </p>
+                            </footer>
+                        </motion.div>
+                    </AnimatePresence>
                 </div>
 
                 {/* Floating WhatsApp Button */}
