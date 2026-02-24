@@ -1,0 +1,35 @@
+import type { Metadata } from "next";
+import { Space_Grotesk, Inter } from "next/font/google";
+import "./globals.css";
+import AppLayout from "@/components/AppLayout";
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
+  subsets: ["latin"],
+});
+
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
+});
+
+export const metadata: Metadata = {
+  title: "MTR Construction & Tech",
+  description: "Next-Gen Solar & Construction Solutions in Assam",
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en" className="dark scroll-smooth">
+      <body
+        className={`${spaceGrotesk.variable} ${inter.variable} font-sans antialiased`}
+      >
+        <AppLayout>{children}</AppLayout>
+      </body>
+    </html>
+  );
+}
